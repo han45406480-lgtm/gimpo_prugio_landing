@@ -72,6 +72,7 @@
       border-bottom: 2px solid transparent;
       transition: all 0.2s;
     }
+    a.tab-btn { text-decoration: none; }
     .tab-btn.active {
       color: #111827;
       background-color: #ffffff;
@@ -422,37 +423,6 @@
       border: 1px solid #cbd5e1;
     }
 
-    /* 관리자 명부 화면 */
-    .admin-view {
-      display: none;
-      padding: 20px;
-      flex: 1;
-    }
-    .lock-box {
-      text-align: center;
-      padding: 40px 20px;
-    }
-    .lock-box h2 {
-      font-size: 17px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .lock-box p {
-      font-size: 12px;
-      color: #64748b;
-      margin-bottom: 16px;
-    }
-    .pin-input {
-      width: 140px;
-      padding: 10px;
-      font-size: 18px;
-      text-align: center;
-      letter-spacing: 4px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 8px;
-      margin-bottom: 10px;
-      outline: none;
-    }
     .lead-card {
       background-color: #ffffff;
       border: 1px solid #e2e8f0;
@@ -515,7 +485,7 @@
     <!-- 모드 전환 탭 -->
     <div class="tab-bar">
       <button id="tab-user" class="tab-btn active" type="button">고객용 신청 화면</button>
-      <button id="tab-admin" class="tab-btn" type="button">관리자 🔒</button>
+      <a id="tab-admin" class="tab-btn" href="https://xn--il0b54kbvhtti.kr/gimpo/admin" rel="noopener">관리자 (로그인)</a>
     </div>
 
     <!-- [1] 고객용 신청 화면 -->
@@ -684,15 +654,6 @@
       <button id="btn-back" type="button" class="btn-action btn-reset">처음 화면으로 돌아가기</button>
     </div>
 
-    <div id="view-admin" class="admin-view"><div class="lock-box">
-      <h2>김포 고객 명부</h2>
-      <form id="sheet-access">
-        <label for="sheet-code">관리자 비밀번호</label>
-        <input class="pin-input" id="sheet-code" type="password" inputmode="numeric" maxlength="4" required />
-        <button class="submit-btn" type="submit">고객 시트 열기</button>
-        <p id="sheet-status" role="alert"></p>
-      </form>
-    </div></div>
 
     <!-- 푸터 -->
     <footer class="footer">

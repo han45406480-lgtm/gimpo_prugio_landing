@@ -16,12 +16,10 @@
   var pending = null;
 
   function view(id) {
-    ['view-user', 'view-admin', 'view-complete'].forEach(function (item) { el(item).style.display = item === id ? 'block' : 'none'; });
-    el('tab-user').classList.toggle('active', id !== 'view-admin');
-    el('tab-admin').classList.toggle('active', id === 'view-admin');
+    ['view-user', 'view-complete'].forEach(function (item) { el(item).style.display = item === id ? 'block' : 'none'; });
   }
   el('tab-user').addEventListener('click', function () { view('view-user'); });
-  el('tab-admin').addEventListener('click', function () { view('view-admin'); });
+  // 관리자 명부는 이 공개 페이지가 아니라 서버에서 로그인·권한을 확인하는 분양딸깍 화면에서만 연다(index.html의 tab-admin 링크).
   el('btn-back').addEventListener('click', function () { view('view-user'); });
 
   function selectRadio(value) {
@@ -114,19 +112,6 @@
       busy = false; submit.disabled = false;
       [name, phone, consent, overseas].forEach(function (input) { input.disabled = false; });
     }
-  });
-  el('sheet-access').addEventListener('submit', async function (event) {
-    event.preventDefault();
-    var input = el('sheet-code');
-    var bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input.value.trim()));
-    input.value = '';
-    var hash = Array.from(new Uint8Array(bytes), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
-    if (hash !== 'ed946f65d2c785d90e827c5ffd879ce3b49c68d4c88013074176a7e73bc58bcf') {
-      el('sheet-status').textContent = '비밀번호를 확인해 주세요.';
-      input.focus();
-      return;
-    }
-    window.location.assign('https://docs.google.com/spreadsheets/d/1TDWVRv0u-HS2koHcsSx3JxVrB4FudIz4178pwLiHWDs/edit');
   });
   configure();
 })();
